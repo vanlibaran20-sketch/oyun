@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelime Oyunu</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff4081">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  text-align: center;
+}
+
+header {
+  background: #ff4081;
+  color: #fff;
+  padding: 10px;
+}
+
+/* REKLAM ALANI */
+.ad-banner {
+  background: #ddd;
+  color: #333;
+  margin: 10px;
+  padding: 15px;
+  font-size: 14px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  max-width: 300px;
+  margin: 10px auto;
+}
+.grid div {
+  background: #fff;
+  padding: 15px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* HARF ÇEMBERİ */
+.circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #fff;
+  margin: 20px auto;
+  position: relative;
+}
+
+.letter {
+  width: 50px;
+  height: 50px;
+  background: #ff4081;
+  color: #fff;
+  border-radius: 50%;
+  line-height: 50px;
+  position: absolute;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* SEÇİLEN KELİME */
+#currentWord {
+  font-size: 24px;
+  margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Kelime Oyunu</h2>
+</header>
+
+<!-- ÜST REKLAM -->
+<div class="ad-banner">
+  📢 Banner Reklam Alanı (AdMob / Google Ads)
+</div>
+
+<div id="currentWord">---</div>
+
+<div class="grid" id="grid">
+  <div></div><div></div><div></div><div></div>
+</div>
+
+<div class="circle" id="circle"></div>
+
+<!-- ALT REKLAM -->
+<div class="ad-banner">
+  📢 Alt Banner / Geçiş Reklam Alanı
+</div>
+
+<script>
+const letters = ["K","A","N","Ç","I","V"];
+const correctWords = ["KAN", "KIVANÇ", "AÇIK"];
+let current = "";
+
+const circle = document.getElementById("circle");
+const grid = document.getElementById("grid");
+const currentWord = document.getElementById("currentWord");
+
+letters.forEach((l, i) => {
+  const angle = (i / letters.length) * 2 * Math.PI;
+  const x = 120 + 100 * Math.cos(angle);
+  const y = 120 + 100 * Math.sin(angle);
+
+  const div = document.createElement("div");
+  div.className = "letter";
+  div.innerText = l;
+  div.style.left = x + "px";
+  div.style.top = y + "px";
+
+  div.onclick = () => {
+    current += l;
+    currentWord.innerText = current;
+    checkWord();
+  };
+
+  circle.appendChild(div);
+});
+
+function checkWord() {
+  if (correctWords.includes(current)) {
+    addToGrid(current);
+    current = "";
+    currentWord.innerText = "---";
+
+    // BURAYA GEÇİŞ REKLAMI ÇAĞRISI KONUR
+    console.log("Geçiş reklamı göster");
+  }
+}
+
+function addToGrid(word) {
+  for (let cell of grid.children) {
+    if (cell.innerText === "") {
+      cell.innerText = word;
+      break;
+    }
+  }
+}
+</script>
+
+</body>
+</html> 
+
